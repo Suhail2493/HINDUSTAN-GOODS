@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ecommerce_test;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+app:
+  jwt:
+    secret: test-secret-key-for-junit-only-must-be-at-least-64-characters-long-1234567890
+  mail:
+    enabled: false
+  razorpay:
+    key-id: rzp_test_unit_key
+    key-secret: unit_test_razorpay_secret_key
+    webhook-secret: unit_test_webhook_secret
+  gcs:
+    project-id: test-project
+    bucket-name: test-bucket
+    public-base-url: https://storage.googleapis.com/test-bucket

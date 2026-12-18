@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ecdf"/>
+      <stop offset="100%" stop-color="#e6d7be"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <circle cx="300" cy="360" r="190" fill="#ffffff" opacity="0.7"/>
+  <rect x="125" y="320" width="350" height="32" rx="8" fill="#6d462d"/>
+  <rect x="160" y="352" width="22" height="75" rx="4" fill="#111315"/>
+  <rect x="418" y="352" width="22" height="75" rx="4" fill="#111315"/>
+  <rect x="210" y="365" width="180" height="22" rx="6" fill="#9f6c39"/>
+  <text x="300" y="610" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#111315" text-anchor="middle">Walnut Monitor Riser</text>
+  <text x="300" y="646" font-family="system-ui, sans-serif" font-size="16" fill="#6d462d" text-anchor="middle" letter-spacing="2">FORM &amp; TIMBER • DSK-401</text>
+</svg>

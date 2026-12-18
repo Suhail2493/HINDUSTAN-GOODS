@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f7f8"/>
+      <stop offset="100%" stop-color="#e5e7eb"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <circle cx="300" cy="360" r="190" fill="#ffffff" opacity="0.7"/>
+  <rect x="160" y="295" width="280" height="130" rx="20" fill="#111315"/>
+  <rect x="174" y="309" width="252" height="102" rx="12" fill="#23272c"/>
+  <circle cx="230" cy="360" r="32" fill="#b58347"/>
+  <circle cx="230" cy="360" r="20" fill="#111315"/>
+  <circle cx="330" cy="360" r="12" fill="#9f6c39"/>
+  <circle cx="372" cy="360" r="12" fill="#525866"/>
+  <circle cx="404" cy="336" r="5" fill="#34d399"/>
+  <text x="300" y="610" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#111315" text-anchor="middle">Hi-Res DAC Amplifier</text>
+  <text x="300" y="646" font-family="system-ui, sans-serif" font-size="16" fill="#525866" text-anchor="middle" letter-spacing="2">HINDUSTAN SOUND • AUD-102</text>
+</svg>

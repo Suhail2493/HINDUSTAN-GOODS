@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ecommerce_preview;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+app:
+  jwt:
+    secret: local-preview-only-secret-change-in-prod-at-least-64-characters-long-123456
+  mail:
+    enabled: false
+  admin-bootstrap:
+    email: ${ADMIN_BOOTSTRAP_EMAIL:admin@hindustangoods.com}
+    password: ${ADMIN_BOOTSTRAP_PASSWORD:AdminPreview123!}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 750" width="600" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3ecdf"/>
+      <stop offset="100%" stop-color="#d5bc93"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="750" fill="url(#bg)"/>
+  <circle cx="300" cy="360" r="190" fill="#ffffff" opacity="0.7"/>
+  <path d="M250 220 C250 185, 350 185, 350 220" fill="none" stroke="#111315" stroke-width="18" stroke-linecap="round"/>
+  <rect x="185" y="220" width="230" height="285" rx="44" fill="#111315"/>
+  <rect x="205" y="340" width="190" height="125" rx="22" fill="#23272c"/>
+  <rect x="240" y="295" width="120" height="10" rx="5" fill="#b58347"/>
+  <text x="300" y="610" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#111315" text-anchor="middle">22L Commuter Backpack</text>
+  <text x="300" y="646" font-family="system-ui, sans-serif" font-size="16" fill="#5a3b28" text-anchor="middle" letter-spacing="2">ATELIER NORD • CRY-202</text>
+</svg>
