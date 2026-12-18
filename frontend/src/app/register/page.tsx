@@ -18,6 +18,7 @@ function RegisterFormContent() {
   const redirect = searchParams.get("redirect");
   const { setSession } = useAuth();
   const { notify } = useToast();
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
 
   const {
     register,
@@ -28,13 +29,16 @@ function RegisterFormContent() {
   });
 
   const onSubmit = handleSubmit(async (values) => {
+    setSubmitError(null);
     try {
       const auth = await authService.register(values);
       await setSession(auth);
       notify("Account created! Check your email to verify your address.");
       router.push(redirect || "/account");
     } catch (err) {
-      notify(extractErrorMessage(err, "Could not create account"), "error");
+      const message = extractErrorMessage(err, "Could not create account");
+      setSubmitError(message);
+      notify(message, "error");
     }
   });
 
@@ -84,6 +88,7 @@ function RegisterFormContent() {
               {...register("phone")}
               className="mt-1 h-11 w-full rounded-xl border border-surface-border px-3 text-sm focus:border-ink focus:outline-none"
             />
+            {errors.phone && <p className="mt-1 text-xs text-rose-600">{errors.phone.message}</p>}
           </div>
 
           <div>
@@ -96,6 +101,12 @@ function RegisterFormContent() {
             />
             {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
           </div>
+
+          {submitError && (
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700">
+              {submitError}
+            </div>
+          )}
 
           <Button type="submit" size="lg" loading={isSubmitting} className="w-full">
             Create Account

@@ -23,7 +23,10 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 
 @Configuration
 @EnableWebSecurity
@@ -115,7 +118,23 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of(appProperties.getFrontendUrl(), "http://localhost:3000"));
+        Set<String> allowedPatterns = new LinkedHashSet<>();
+        String configured = appProperties.getFrontendUrl();
+        if (configured != null) {
+            for (String raw : configured.split(",")) {
+                String origin = raw.trim().replaceAll("/+$", "");
+                if (origin.isEmpty()) continue;
+                allowedPatterns.add(origin);
+                if (origin.startsWith("https://") && origin.endsWith(".vercel.app")) {
+                    String host = origin.substring("https://".length(), origin.length() - ".vercel.app".length());
+                    if (!host.isEmpty() && !host.contains(".")) {
+                        allowedPatterns.add("https://" + host + "-*.vercel.app");
+                    }
+                }
+            }
+        }
+        allowedPatterns.add("http://localhost:3000");
+        config.setAllowedOriginPatterns(new ArrayList<>(allowedPatterns));
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Guest-Token", "X-Requested-With"));
         config.setExposedHeaders(List.of("Content-Disposition"));
