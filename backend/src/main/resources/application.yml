@@ -44,6 +44,9 @@ management:
   endpoint:
     health:
       show-details: when_authorized
+  health:
+    mail:
+      enabled: ${MAIL_ENABLED:false}
 
 springdoc:
   api-docs:
