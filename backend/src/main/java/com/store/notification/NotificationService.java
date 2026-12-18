@@ -1,5 +1,7 @@
 package com.store.notification;
 
+import com.store.cms.StoreSetting;
+import com.store.cms.StoreSettingRepository;
 import com.store.config.AppProperties;
 import jakarta.mail.internet.MimeMessage;
 import org.slf4j.Logger;
@@ -20,13 +22,16 @@ public class NotificationService {
 
     private final ObjectProvider<JavaMailSender> mailSenderProvider;
     private final NotificationLogRepository notificationLogRepository;
+    private final StoreSettingRepository storeSettingRepository;
     private final AppProperties appProperties;
 
     public NotificationService(ObjectProvider<JavaMailSender> mailSenderProvider,
                                NotificationLogRepository notificationLogRepository,
+                               StoreSettingRepository storeSettingRepository,
                                AppProperties appProperties) {
         this.mailSenderProvider = mailSenderProvider;
         this.notificationLogRepository = notificationLogRepository;
+        this.storeSettingRepository = storeSettingRepository;
         this.appProperties = appProperties;
     }
 
@@ -192,8 +197,28 @@ public class NotificationService {
                 """.formatted(
                 escapeHtml(name), escapeHtml(email), escapeHtml(phone),
                 escapeHtml(subject), escapeHtml(message).replace("\n", "<br/>"));
-        sendEmailIdempotent("support@hindustangoods.com", "CONTACT_INQUIRY", String.valueOf(inquiryId),
+        String recipient = resolveContactRecipient();
+        sendEmailIdempotent(recipient, "CONTACT_INQUIRY", String.valueOf(inquiryId),
                 "Contact Inquiry #" + inquiryId + ": " + subject, body);
+    }
+
+    private String resolveContactRecipient() {
+        String supportEmail = storeSettingRepository.findBySettingKey("store.support_email")
+                .map(StoreSetting::getSettingValue)
+                .map(String::trim)
+                .orElse("");
+        if (!supportEmail.isEmpty() && !"support@hindustangoods.com".equalsIgnoreCase(supportEmail)) {
+            return supportEmail;
+        }
+        String adminEmail = appProperties.getAdminBootstrap().getEmail();
+        if (adminEmail != null && !adminEmail.isBlank()) {
+            return adminEmail.trim();
+        }
+        String mailFrom = appProperties.getMail().getFrom();
+        if (mailFrom != null && !mailFrom.isBlank() && !"noreply@hindustangoods.com".equalsIgnoreCase(mailFrom)) {
+            return mailFrom.trim();
+        }
+        return "support@hindustangoods.com";
     }
 
     public String wrapHtmlTemplate(String title, String content) {
