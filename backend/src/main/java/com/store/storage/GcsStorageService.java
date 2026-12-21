@@ -21,13 +21,16 @@ public class GcsStorageService {
     private static final String PUBLIC_CACHE_CONTROL = "public, max-age=31536000, immutable";
 
     private final GcsObjectClient gcsClient;
+    private final CloudinaryStorageClient cloudinaryClient;
     private final MediaValidationService validationService;
     private final AppProperties appProperties;
 
     public GcsStorageService(GcsObjectClient gcsClient,
+                             CloudinaryStorageClient cloudinaryClient,
                              MediaValidationService validationService,
                              AppProperties appProperties) {
         this.gcsClient = gcsClient;
+        this.cloudinaryClient = cloudinaryClient;
         this.validationService = validationService;
         this.appProperties = appProperties;
     }
@@ -35,6 +38,25 @@ public class GcsStorageService {
     public StoredMediaResult uploadPublicMedia(MultipartFile file, MediaCategory category, boolean allowVideo) {
         MediaValidationService.ValidatedMedia media = validationService.validate(file, allowVideo);
         String objectKey = buildObjectKey(category, media.originalFilename(), media.extension());
+
+        if (cloudinaryClient.isConfigured()) {
+            CloudinaryStorageClient.CloudinaryUploadResult uploaded = cloudinaryClient.upload(
+                    objectKey, media.bytes(), media.originalFilename(), media.mimeType(), media.mediaType());
+            return new StoredMediaResult(
+                    "CLOUDINARY",
+                    uploaded.objectKey(),
+                    null,
+                    uploaded.publicUrl(),
+                    uploaded.thumbnailUrl(),
+                    media.mediaType(),
+                    media.mimeType(),
+                    media.originalFilename(),
+                    media.fileSize(),
+                    media.width(),
+                    media.height()
+            );
+        }
+
         gcsClient.putObject(objectKey, media.bytes(), media.mimeType(), PUBLIC_CACHE_CONTROL);
 
         String thumbnailKey = null;
@@ -97,6 +119,10 @@ public class GcsStorageService {
 
     public void deleteSafely(String objectKey, String thumbnailKey) {
         try {
+            if (CloudinaryStorageClient.isCloudinaryKey(objectKey)) {
+                cloudinaryClient.delete(objectKey);
+                return;
+            }
             if (objectKey != null && !objectKey.isBlank()) {
                 gcsClient.deleteObject(objectKey);
             }
@@ -104,7 +130,7 @@ public class GcsStorageService {
                 gcsClient.deleteObject(thumbnailKey);
             }
         } catch (Exception ex) {
-            log.warn("Non-fatal error cleaning up GCS object {}: {}", objectKey, ex.getMessage());
+            log.warn("Non-fatal error cleaning up stored media {}: {}", objectKey, ex.getMessage());
         }
     }
 
