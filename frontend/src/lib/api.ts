@@ -7,6 +7,21 @@ export const API_BASE_URL =
 const ACCESS_KEY = "hindustan_goods_access_token";
 const REFRESH_KEY = "hindustan_goods_refresh_token";
 const GUEST_KEY = "hindustan_goods_guest_cart_token";
+const GUEST_DIRTY_KEY = "hindustan_goods_has_guest_cart";
+
+export function hasGuestCartItems(): boolean {
+  if (typeof window === "undefined") return false;
+  return localStorage.getItem(GUEST_DIRTY_KEY) === "1";
+}
+
+export function setGuestCartDirty(dirty: boolean) {
+  if (typeof window === "undefined") return;
+  if (dirty) {
+    localStorage.setItem(GUEST_DIRTY_KEY, "1");
+  } else {
+    localStorage.removeItem(GUEST_DIRTY_KEY);
+  }
+}
 
 export function getAccessToken(): string | null {
   if (typeof window === "undefined") return null;
@@ -45,7 +60,7 @@ export const apiClient = axios.create({
   headers: {
     "Content-Type": "application/json",
   },
-  timeout: 30000,
+  timeout: 45000,
 });
 
 apiClient.interceptors.request.use((config: InternalAxiosRequestConfig) => {
@@ -109,6 +124,12 @@ export function extractErrorMessage(err: unknown, fallback = "Something went wro
       if (first) return first;
     }
     if (data?.message) return data.message;
+    if (err.code === "ECONNABORTED" || err.message.toLowerCase().includes("timeout")) {
+      return "Server took too long to respond (it may be waking up or offline). Please try again in a moment.";
+    }
+    if (!err.response && err.message === "Network Error") {
+      return "Unable to reach the backend server. Please verify the Render server is running and CORS allows this site.";
+    }
     if (err.message) return err.message;
   }
   if (err instanceof Error) return err.message;

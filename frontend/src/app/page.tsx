@@ -13,7 +13,10 @@ export const dynamic = "force-dynamic";
 
 async function fetchHomepage(): Promise<HomepagePayloadDto | null> {
   try {
-    const res = await fetch(`${API_URL}/cms/homepage`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}/cms/homepage`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data as HomepagePayloadDto;

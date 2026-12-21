@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
-import { clearAuthTokens, getAccessToken, setAuthTokens } from "@/lib/api";
+import { clearAuthTokens, getAccessToken, hasGuestCartItems, setAuthTokens, setGuestCartDirty } from "@/lib/api";
 import { accountService, authService, cartService } from "@/services";
 import type { AuthResponse, UserDto } from "@/types";
 
@@ -49,10 +49,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const setSession = useCallback(async (auth: AuthResponse) => {
     setAuthTokens(auth.accessToken, auth.refreshToken);
-    try {
-      await cartService.mergeGuestCart();
-    } catch {
-      // Guest cart merge is best-effort
+    if (hasGuestCartItems()) {
+      try {
+        await cartService.mergeGuestCart();
+      } catch {
+        // Guest cart merge is best-effort
+      } finally {
+        setGuestCartDirty(false);
+      }
     }
     setUser(auth.user);
   }, []);

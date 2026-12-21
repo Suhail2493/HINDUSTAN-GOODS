@@ -19,6 +19,7 @@ function RegisterFormContent() {
   const { setSession } = useAuth();
   const { notify } = useToast();
   const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [slowWait, setSlowWait] = React.useState(false);
 
   const {
     register,
@@ -27,6 +28,15 @@ function RegisterFormContent() {
   } = useForm({
     resolver: zodResolver(registerSchema),
   });
+
+  React.useEffect(() => {
+    if (!isSubmitting) {
+      setSlowWait(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlowWait(true), 3000);
+    return () => clearTimeout(timer);
+  }, [isSubmitting]);
 
   const onSubmit = handleSubmit(async (values) => {
     setSubmitError(null);
@@ -108,8 +118,14 @@ function RegisterFormContent() {
             </div>
           )}
 
+          {slowWait && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+              Connecting to the backend server — on Render&apos;s free tier, the first request can take 30–60 seconds while the server wakes up.
+            </div>
+          )}
+
           <Button type="submit" size="lg" loading={isSubmitting} className="w-full">
-            Create Account
+            {isSubmitting ? "Creating Account..." : "Create Account"}
           </Button>
         </form>
 

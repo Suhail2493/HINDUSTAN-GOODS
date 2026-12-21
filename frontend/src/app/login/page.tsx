@@ -19,6 +19,8 @@ function LoginFormContent() {
   const redirect = searchParams.get("redirect");
   const { setSession } = useAuth();
   const { notify } = useToast();
+  const [submitError, setSubmitError] = React.useState<string | null>(null);
+  const [slowWait, setSlowWait] = React.useState(false);
 
   const {
     register,
@@ -28,7 +30,17 @@ function LoginFormContent() {
     resolver: zodResolver(loginSchema),
   });
 
+  React.useEffect(() => {
+    if (!isSubmitting) {
+      setSlowWait(false);
+      return;
+    }
+    const timer = setTimeout(() => setSlowWait(true), 3000);
+    return () => clearTimeout(timer);
+  }, [isSubmitting]);
+
   const onSubmit = handleSubmit(async (values) => {
+    setSubmitError(null);
     try {
       const auth = await authService.login(values);
       await setSession(auth);
@@ -41,7 +53,9 @@ function LoginFormContent() {
         router.push("/account");
       }
     } catch (err) {
-      notify(extractErrorMessage(err, "Invalid email or password"), "error");
+      const message = extractErrorMessage(err, "Invalid email or password");
+      setSubmitError(message);
+      notify(message, "error");
     }
   });
 
@@ -81,8 +95,23 @@ function LoginFormContent() {
             {errors.password && <p className="mt-1 text-xs text-rose-600">{errors.password.message}</p>}
           </div>
 
+          {submitError && (
+            <div
+              role="alert"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"
+            >
+              {submitError}
+            </div>
+          )}
+
+          {slowWait && (
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-900">
+              Connecting to the backend server — on Render&apos;s free tier, the first request can take 30–60 seconds while the server wakes up.
+            </div>
+          )}
+
           <Button type="submit" size="lg" loading={isSubmitting} className="w-full">
-            Sign In
+            {isSubmitting ? "Signing In..." : "Sign In"}
           </Button>
         </form>
 

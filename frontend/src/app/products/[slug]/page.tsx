@@ -11,7 +11,10 @@ export const dynamic = "force-dynamic";
 
 async function fetchProduct(slug: string): Promise<ProductDetailDto | null> {
   try {
-    const res = await fetch(`${API_URL}/products/${slug}`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}/products/${slug}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data as ProductDetailDto;

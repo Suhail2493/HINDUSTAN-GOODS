@@ -7,6 +7,10 @@ import { AboutFounderSection } from "@/components/store/AboutFounderSection";
 import { HeroBannerSlider } from "@/components/store/HeroBannerSlider";
 import { ContactForm } from "@/components/store/ContactForm";
 import CheckoutPage from "@/app/checkout/page";
+import LoginPage from "@/app/login/page";
+import RegisterPage from "@/app/register/page";
+import { extractErrorMessage } from "@/lib/api";
+import { AxiosError } from "axios";
 import { ImageCropResizeEditor } from "@/components/admin/ImageCropResizeEditor";
 import AdminHomepagePage from "@/app/admin/homepage/page";
 import { MultiMediaUploader } from "@/components/admin/MultiMediaUploader";
@@ -76,8 +80,14 @@ const mockCreateBanner = vi.fn().mockResolvedValue({
 const mockSubmitContact = vi.fn().mockResolvedValue({ success: true, message: "Thank you!" });
 const mockGetShippingConfig = vi.fn().mockResolvedValue({ flatRate: 99, freeShippingThreshold: 1499, estimatedDays: "3-5 days" });
 const mockListAddresses = vi.fn().mockResolvedValue([]);
+const mockLogin = vi.fn();
+const mockRegister = vi.fn();
 
 vi.mock("@/services", () => ({
+  authService: {
+    login: (...args: unknown[]) => mockLogin(...args),
+    register: (...args: unknown[]) => mockRegister(...args),
+  },
   adminService: {
     uploadSingleMedia: (...args: unknown[]) => mockUploadSingleMedia(...args),
     setPrimaryMedia: (...args: unknown[]) => mockSetPrimaryMedia(...args),
@@ -488,5 +498,39 @@ describe("ContactForm & Empty Cart Checkout Guard", () => {
     render(<CheckoutPage />);
     expect(await screen.findByText(/Your shopping bag is empty/i)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Pay .* via Razorpay/i })).not.toBeInTheDocument();
+  });
+});
+
+describe("Auth Error Handling & Timeouts", () => {
+  it("formats timeout and network errors clearly in extractErrorMessage", () => {
+    const timeoutErr = new AxiosError("timeout of 45000ms exceeded", "ECONNABORTED");
+    expect(extractErrorMessage(timeoutErr)).toMatch(/took too long to respond/i);
+
+    const networkErr = new AxiosError("Network Error", "ERR_NETWORK");
+    expect(extractErrorMessage(networkErr)).toMatch(/Unable to reach the backend server/i);
+  });
+
+  it("shows inline error alert on LoginPage when login fails", async () => {
+    mockLogin.mockRejectedValueOnce(new AxiosError("timeout of 45000ms exceeded", "ECONNABORTED"));
+    render(<LoginPage />);
+
+    fireEvent.change(screen.getByLabelText(/Email Address/i), { target: { value: "user@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Password/i), { target: { value: "Secret123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /Sign In/i }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(/took too long to respond/i);
+  });
+
+  it("shows inline error alert on RegisterPage when registration fails", async () => {
+    mockRegister.mockRejectedValueOnce(new AxiosError("Network Error", "ERR_NETWORK"));
+    render(<RegisterPage />);
+
+    fireEvent.change(screen.getByLabelText(/First Name/i), { target: { value: "Suhail" } });
+    fireEvent.change(screen.getByLabelText(/Last Name/i), { target: { value: "Ansari" } });
+    fireEvent.change(screen.getByLabelText(/Email Address/i), { target: { value: "suhail@example.com" } });
+    fireEvent.change(screen.getByLabelText(/Password/i), { target: { value: "StrongPass123!" } });
+    fireEvent.click(screen.getByRole("button", { name: /Create Account/i }));
+
+    expect(await screen.findByText(/Unable to reach the backend server/i)).toBeInTheDocument();
   });
 });

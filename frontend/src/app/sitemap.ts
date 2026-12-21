@@ -16,8 +16,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const [catRes, prodRes] = await Promise.all([
-      fetch(`${API_URL}/categories`, { cache: "no-store" }),
-      fetch(`${API_URL}/products?size=60`, { cache: "no-store" }),
+      fetch(`${API_URL}/categories`, { cache: "no-store", signal: AbortSignal.timeout(5000) }),
+      fetch(`${API_URL}/products?size=60`, { cache: "no-store", signal: AbortSignal.timeout(5000) }),
     ]);
 
     if (catRes.ok) {

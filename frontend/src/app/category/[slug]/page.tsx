@@ -7,7 +7,10 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8080/api/v1
 
 async function fetchCategory(slug: string): Promise<CategoryDto | null> {
   try {
-    const res = await fetch(`${API_URL}/categories/${slug}`, { cache: "no-store" });
+    const res = await fetch(`${API_URL}/categories/${slug}`, {
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
     if (!res.ok) return null;
     const json = await res.json();
     return json.data as CategoryDto;

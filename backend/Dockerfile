@@ -18,4 +18,4 @@ USER appuser
 COPY --from=build /app/target/ecommerce-backend-*.jar app.jar
 
 EXPOSE 8080
-ENTRYPOINT ["sh", "-c", "java -XX:MaxRAMPercentage=75.0 -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
+ENTRYPOINT ["sh", "-c", "java -XX:+UseSerialGC -XX:TieredStopAtLevel=1 -XX:MaxRAMPercentage=60.0 -Xss512k -Dserver.port=${PORT:-8080} -jar /app/app.jar"]

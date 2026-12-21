@@ -5,7 +5,7 @@ import { cartService } from "@/services";
 import type { CartDto } from "@/types";
 import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/contexts/ToastContext";
-import { extractErrorMessage } from "@/lib/api";
+import { extractErrorMessage, setGuestCartDirty } from "@/lib/api";
 
 interface CartContextValue {
   cart: CartDto | null;
@@ -54,6 +54,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     async (productId: number, variantId?: number | null, quantity = 1) => {
       try {
         const updated = await cartService.addItem({ productId, variantId, quantity });
+        if (!user) {
+          setGuestCartDirty(true);
+        }
         setCart(updated);
         notify("Added to shopping bag");
       } catch (err) {
@@ -61,7 +64,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         throw err;
       }
     },
-    [notify]
+    [notify, user]
   );
 
   const updateQuantity = useCallback(
