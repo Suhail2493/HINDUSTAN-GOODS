@@ -25,13 +25,13 @@ export function ProductCard({
 
   return (
     <article className="group relative flex flex-col overflow-hidden rounded-2xl border border-surface-border bg-white transition hover:shadow-card">
-      <Link href={`/products/${product.slug}`} className="relative block aspect-[4/5] w-full overflow-hidden bg-surface-muted">
+      <Link href={`/products/${product.slug}`} className="relative block aspect-square w-full overflow-hidden bg-white">
         {imgSrc ? (
           <img
             src={imgSrc}
             alt={product.name}
             loading="lazy"
-            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+            className="h-full w-full bg-white object-contain p-1.5 transition duration-300 group-hover:scale-105"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-brand-50 to-brand-100 p-4 text-center">

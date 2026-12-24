@@ -320,7 +320,7 @@ export default function AdminProductsPage() {
           <div key={p.id} className="rounded-2xl border border-surface-border bg-white p-4">
             <div className="flex items-start gap-3">
               {p.primaryThumbnailUrl ? (
-                <img src={p.primaryThumbnailUrl} alt={p.name} className="h-14 w-14 rounded-xl object-cover" />
+                <img src={p.primaryThumbnailUrl} alt={p.name} className="h-14 w-14 rounded-xl border border-surface-border bg-white object-contain" />
               ) : (
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-surface-muted text-xs text-ink-subtle">No Img</div>
               )}
@@ -364,7 +364,7 @@ export default function AdminProductsPage() {
                 <td className="px-4 py-3">
                   <div className="flex items-center gap-3">
                     {p.primaryThumbnailUrl ? (
-                      <img src={p.primaryThumbnailUrl} alt="" className="h-10 w-10 rounded-lg object-cover" />
+                      <img src={p.primaryThumbnailUrl} alt="" className="h-10 w-10 rounded-lg border border-surface-border bg-white object-contain" />
                     ) : (
                       <div className="h-10 w-10 rounded-lg bg-surface-muted" />
                     )}

@@ -83,13 +83,13 @@ export default async function HomePage() {
                 href={`/category/${cat.slug}`}
                 className="group min-w-0 overflow-hidden rounded-2xl border border-surface-border bg-white p-2.5 transition hover:border-brand-300 hover:shadow-soft sm:p-4"
               >
-                <div className="aspect-[16/10] overflow-hidden rounded-xl bg-brand-50">
+                <div className="aspect-[16/10] overflow-hidden rounded-xl bg-white">
                   {cat.imageUrl ? (
                     <img
                       src={cat.imageUrl}
                       alt={cat.name}
                       loading="lazy"
-                      className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                      className="h-full w-full bg-white object-contain transition duration-300 group-hover:scale-105"
                     />
                   ) : (
                     <div className="flex h-full items-center justify-center font-serif text-lg font-bold text-brand-900">
@@ -147,7 +147,7 @@ export default async function HomePage() {
                     autoPlay
                     loop
                     playsInline
-                    className="h-44 w-full object-cover opacity-75 sm:h-56"
+                    className="h-44 w-full bg-black object-contain opacity-85 sm:h-56"
                   />
                 ) : (
                   <img

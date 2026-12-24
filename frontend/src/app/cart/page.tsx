@@ -53,13 +53,13 @@ export default function CartPage() {
             >
               <Link
                 href={`/products/${item.productSlug}`}
-                className="h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-surface-muted"
+                className="h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-surface-border bg-white"
               >
                 {item.thumbnailUrl ? (
                   <img
                     src={item.thumbnailUrl}
                     alt={item.productName}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full bg-white object-contain"
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center text-xs text-ink-subtle">

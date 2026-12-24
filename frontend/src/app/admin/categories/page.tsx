@@ -102,7 +102,7 @@ export default function AdminCategoriesPage() {
           <div key={c.id} className="flex flex-col justify-between rounded-2xl border border-surface-border bg-white p-4">
             <div className="flex items-start gap-3">
               {c.imageUrl ? (
-                <img src={c.imageUrl} alt={c.name} className="h-14 w-14 rounded-xl object-cover" />
+                <img src={c.imageUrl} alt={c.name} className="h-14 w-14 rounded-xl border border-surface-border bg-white object-contain" />
               ) : (
                 <div className="flex h-14 w-14 items-center justify-center rounded-xl bg-brand-50 font-serif text-lg font-bold text-brand-900">
                   {c.name.charAt(0)}

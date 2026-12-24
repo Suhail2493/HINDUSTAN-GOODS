@@ -369,7 +369,7 @@ export function MultiMediaUploader({
                     <Film className="h-4 w-4" />
                   </div>
                 ) : (
-                  <img src={q.previewUrl} alt="" className="h-10 w-10 shrink-0 rounded-lg object-cover" />
+                  <img src={q.previewUrl} alt="" className="h-10 w-10 shrink-0 rounded-lg border border-surface-border bg-white object-contain" />
                 )}
 
                 <div className="min-w-0 flex-1">
@@ -434,14 +434,14 @@ export function MultiMediaUploader({
                   m.isPrimary ? "border-brand-500 ring-1 ring-brand-500" : "border-surface-border"
                 }`}
               >
-                <div className="relative aspect-square overflow-hidden rounded-xl bg-surface-muted">
+                <div className="relative aspect-square overflow-hidden rounded-xl border border-surface-border bg-white">
                   {m.mediaType === "VIDEO" ? (
-                    <video src={m.publicUrl} controls className="h-full w-full bg-black object-cover" />
+                    <video src={m.publicUrl} controls className="h-full w-full bg-black object-contain" />
                   ) : (
                     <img
                       src={m.thumbnailUrl || m.publicUrl}
                       alt={m.altText || m.originalFilename}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full bg-white object-contain"
                     />
                   )}
                   <div className="absolute left-2 top-2 flex gap-1">

@@ -201,7 +201,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Left: Responsive Gallery (Images + Video + Zoom + Lightbox) */}
         <div className="min-w-0 lg:col-span-7">
-          <div className="relative overflow-hidden rounded-2xl border border-surface-border bg-surface-muted">
+          <div className="relative overflow-hidden rounded-2xl border border-surface-border bg-white">
             {currentMedia ? (
               currentMedia.mediaType === "VIDEO" ? (
                 <video
@@ -213,7 +213,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
                 />
               ) : (
                 <div
-                  className="relative aspect-square w-full cursor-zoom-in overflow-hidden sm:aspect-[4/3]"
+                  className="relative aspect-square w-full cursor-zoom-in overflow-hidden bg-white sm:aspect-[4/3]"
                   onMouseEnter={() => setZoomActive(true)}
                   onMouseLeave={() => setZoomActive(false)}
                   onMouseMove={handleMouseMove}
@@ -226,7 +226,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
                       transformOrigin: zoomOrigin,
                       transform: zoomActive ? "scale(1.65)" : "scale(1)",
                     }}
-                    className="h-full w-full object-cover transition-transform duration-200"
+                    className="h-full w-full bg-white object-contain transition-transform duration-200"
                   />
                 </div>
               )
@@ -288,7 +288,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
                     <img
                       src={m.thumbnailUrl || m.publicUrl}
                       alt={m.altText || product.name}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full bg-white object-contain"
                     />
                   )}
                 </button>
@@ -605,7 +605,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
                           key={idx}
                           src={url}
                           alt="Customer review photo"
-                          className="h-16 w-16 rounded-lg border border-surface-border object-cover"
+                          className="h-16 w-16 rounded-lg border border-surface-border bg-white object-contain"
                         />
                       ))}
                     </div>
