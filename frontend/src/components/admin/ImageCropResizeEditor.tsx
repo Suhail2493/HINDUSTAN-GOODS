@@ -303,7 +303,7 @@ export const ImageCropResizeEditor = forwardRef<
     : { width: "100%", height: "100%", left: 0, top: 0 };
 
   return (
-    <div className="rounded-2xl border border-brand-200 bg-brand-50/50 p-4 sm:p-5">
+    <div className="min-w-0 rounded-2xl border border-brand-200 bg-brand-50/50 p-3 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Crop className="h-4 w-4 text-brand-700" />
@@ -341,7 +341,7 @@ export const ImageCropResizeEditor = forwardRef<
 
       <div className="mt-4 grid gap-5 lg:grid-cols-12">
         {/* Interactive Crop Viewport */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="flex items-center justify-center rounded-xl border border-surface-border bg-neutral-900/90 p-3">
             <div
               ref={viewportRef}

@@ -40,12 +40,12 @@ export default function CartPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
       <h1 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Shopping Bag</h1>
 
-      <div className="mt-6 grid gap-8 lg:grid-cols-12">
+      <div className="mt-5 grid gap-6 sm:mt-6 sm:gap-8 lg:grid-cols-12">
         {/* Line Items */}
-        <div className="space-y-4 lg:col-span-8">
+        <div className="min-w-0 space-y-4 lg:col-span-8">
           {cart?.items.map((item) => (
             <div
               key={item.id}

@@ -21,13 +21,13 @@ export function AboutFounderSection({
   return (
     <section
       aria-labelledby="about-founder-heading"
-      className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"
+      className="mx-auto max-w-7xl px-3 py-8 sm:px-6 sm:py-12 lg:px-8"
     >
-      <div className="overflow-hidden rounded-3xl border border-brand-200/70 bg-gradient-to-br from-brand-50 via-white to-brand-50/40 p-6 shadow-card sm:p-10 lg:p-12">
-        <div className="grid items-center gap-8 md:grid-cols-12 lg:gap-12">
+      <div className="overflow-hidden rounded-2xl border border-brand-200/70 bg-gradient-to-br from-brand-50 via-white to-brand-50/40 p-4 shadow-card sm:rounded-3xl sm:p-10 lg:p-12">
+        <div className="grid items-center gap-6 sm:gap-8 md:grid-cols-12 lg:gap-12">
           {/* Founder Portrait */}
-          <div className="md:col-span-5">
-            <div className="relative mx-auto max-w-sm overflow-hidden rounded-2xl border border-brand-200/80 bg-gradient-to-b from-brand-100/70 to-brand-50 p-3 shadow-soft">
+          <div className="min-w-0 md:col-span-5">
+            <div className="relative mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-brand-200/80 bg-gradient-to-b from-brand-100/70 to-brand-50 p-2 shadow-soft sm:p-3">
               <div className="overflow-hidden rounded-xl bg-white">
                 <img
                   src="/images/founder-kamraan.jpg"
@@ -49,7 +49,7 @@ export function AboutFounderSection({
           </div>
 
           {/* Founder Message */}
-          <div className="md:col-span-7">
+          <div className="min-w-0 md:col-span-7">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-200/70 px-3 py-1 text-xs font-semibold text-brand-950">
               <Quote className="h-3.5 w-3.5" />
               About the Founder

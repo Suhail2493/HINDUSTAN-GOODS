@@ -5,6 +5,7 @@ import {
   ArrowDown,
   ArrowUp,
   CheckCircle2,
+  Crop,
   Film,
   ImagePlus,
   RefreshCw,
@@ -20,6 +21,7 @@ import { extractErrorMessage } from "@/lib/api";
 import { formatBytes } from "@/lib/format";
 import type { ProductMediaDto, ProductVariantDto } from "@/types";
 import { Badge, Button } from "@/components/common/ui";
+import { ImageCropResizeEditor } from "@/components/admin/ImageCropResizeEditor";
 
 const ALLOWED_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "avif", "mp4", "webm"];
 const MAX_IMAGE_BYTES = 10 * 1024 * 1024;
@@ -56,6 +58,9 @@ export function MultiMediaUploader({
   const [selectedVariantId, setSelectedVariantId] = useState<string>("");
   const [draggedMediaId, setDraggedMediaId] = useState<number | null>(null);
   const [replaceTargetId, setReplaceTargetId] = useState<number | null>(null);
+  const [cropTarget, setCropTarget] = useState<{ media: ProductMediaDto; file: File } | null>(null);
+  const [loadingCropId, setLoadingCropId] = useState<number | null>(null);
+  const [savingCrop, setSavingCrop] = useState(false);
 
   const validateFile = (file: File): string | null => {
     const ext = file.name.split(".").pop()?.toLowerCase() || "";
@@ -162,7 +167,7 @@ export function MultiMediaUploader({
         if (firstImg) firstImg.isPrimary = true;
       }
       onMediaChange(remaining);
-      notify("Media deleted from GCS", "info");
+      notify("Media deleted", "info");
     } catch (err) {
       notify(extractErrorMessage(err), "error");
     }
@@ -223,12 +228,46 @@ export function MultiMediaUploader({
     }
   };
 
+  const handleOpenCropEditor = async (item: ProductMediaDto) => {
+    setLoadingCropId(item.id);
+    try {
+      const res = await fetch(item.publicUrl, { mode: "cors" });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status}`);
+      }
+      const blob = await res.blob();
+      const file = new File([blob], item.originalFilename || `product-${item.id}.jpg`, {
+        type: blob.type || item.mimeType || "image/jpeg",
+      });
+      setCropTarget({ media: item, file });
+    } catch {
+      notify("Could not load image for cropping. Try Replace to upload a cropped copy.", "error");
+    } finally {
+      setLoadingCropId(null);
+    }
+  };
+
+  const handleApplyCrop = async (editedFile: File) => {
+    if (!cropTarget) return;
+    setSavingCrop(true);
+    try {
+      const updated = await adminService.replaceMedia(productId, cropTarget.media.id, editedFile);
+      onMediaChange(media.map((m) => (m.id === updated.id ? updated : m)));
+      setCropTarget(null);
+      notify("Image cropped & saved");
+    } catch (err) {
+      notify(extractErrorMessage(err, "Failed saving cropped image"), "error");
+    } finally {
+      setSavingCrop(false);
+    }
+  };
+
   return (
     <div className="space-y-6">
       {/* Target Variant & Dropzone */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-base font-semibold text-ink">Product Images &amp; Videos (GCS)</h3>
+          <h3 className="text-base font-semibold text-ink">Product Images &amp; Videos</h3>
           <p className="text-xs text-ink-muted">
             Select or drag-and-drop 10+ images (JPG, PNG, WebP, AVIF) or videos (MP4, WebM).
           </p>
@@ -383,7 +422,7 @@ export function MultiMediaUploader({
           <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-ink-subtle">
             Saved Gallery ({media.length} items) &mdash; Drag cards or use arrows to reorder
           </p>
-          <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 md:grid-cols-3 lg:grid-cols-4">
             {media.map((m, idx) => (
               <div
                 key={m.id}
@@ -467,6 +506,18 @@ export function MultiMediaUploader({
                         <Star className="h-3.5 w-3.5" />
                       </button>
                     )}
+                    {m.mediaType === "IMAGE" && (
+                      <button
+                        type="button"
+                        disabled={loadingCropId === m.id}
+                        onClick={() => handleOpenCropEditor(m)}
+                        title="Crop & adjust image"
+                        className="rounded p-1.5 text-ink hover:bg-surface-muted disabled:opacity-40"
+                        aria-label="Crop & adjust image"
+                      >
+                        <Crop className="h-3.5 w-3.5" />
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -492,6 +543,44 @@ export function MultiMediaUploader({
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      )}
+
+      {cropTarget && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-2 sm:p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Crop and adjust product image"
+        >
+          <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white p-3 shadow-2xl sm:p-5">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <h4 className="font-serif text-lg font-bold text-ink">Crop &amp; Adjust Image</h4>
+                <p className="truncate text-xs text-ink-muted">
+                  {cropTarget.media.originalFilename}
+                  {savingCrop ? " — Uploading updated image..." : ""}
+                </p>
+              </div>
+              <button
+                type="button"
+                disabled={savingCrop}
+                onClick={() => setCropTarget(null)}
+                className="rounded-lg p-1.5 text-ink-muted hover:bg-surface-muted hover:text-ink disabled:opacity-40"
+                aria-label="Close crop editor"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <ImageCropResizeEditor
+              file={cropTarget.file}
+              defaultPreset="square"
+              onApply={handleApplyCrop}
+              onCancel={() => {
+                if (!savingCrop) setCropTarget(null);
+              }}
+            />
           </div>
         </div>
       )}

@@ -15,7 +15,7 @@ async function fetchHomepage(): Promise<HomepagePayloadDto | null> {
   try {
     const res = await fetch(`${API_URL}/cms/homepage`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(3000),
     });
     if (!res.ok) return null;
     const json = await res.json();
@@ -38,7 +38,7 @@ export default async function HomePage() {
 
       {/* Trust Strip */}
       <section className="border-y border-surface-border bg-white">
-        <div className="mx-auto grid max-w-7xl gap-4 px-4 py-6 sm:grid-cols-3 sm:px-6 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-3 px-3 py-5 sm:grid-cols-3 sm:gap-4 sm:px-6 sm:py-6 lg:px-8">
           <div className="flex items-center gap-3">
             <ShieldCheck className="h-6 w-6 shrink-0 text-brand-600" />
             <div>
@@ -65,23 +65,23 @@ export default async function HomePage() {
 
       {/* Featured Categories */}
       {data && data.featuredCategories.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Featured Categories</h2>
-              <p className="mt-1 text-sm text-ink-muted">Curated collections designed for modern living</p>
+        <section className="mx-auto max-w-7xl px-3 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div className="flex items-end justify-between gap-3">
+            <div className="min-w-0">
+              <h2 className="font-serif text-xl font-bold text-ink sm:text-3xl">Featured Categories</h2>
+              <p className="mt-1 text-xs text-ink-muted sm:text-sm">Curated collections designed for modern living</p>
             </div>
-            <Link href="/products" className="text-sm font-semibold text-brand-700 hover:underline">
+            <Link href="/products" className="shrink-0 text-xs font-semibold text-brand-700 hover:underline sm:text-sm">
               Explore all
             </Link>
           </div>
 
-          <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-4 md:grid-cols-4">
             {data.featuredCategories.map((cat) => (
               <Link
                 key={cat.id}
                 href={`/category/${cat.slug}`}
-                className="group overflow-hidden rounded-2xl border border-surface-border bg-white p-4 transition hover:border-brand-300 hover:shadow-soft"
+                className="group min-w-0 overflow-hidden rounded-2xl border border-surface-border bg-white p-2.5 transition hover:border-brand-300 hover:shadow-soft sm:p-4"
               >
                 <div className="aspect-[16/10] overflow-hidden rounded-xl bg-brand-50">
                   {cat.imageUrl ? (
@@ -111,18 +111,18 @@ export default async function HomePage() {
       {data?.sections
         .filter((s) => s.products.length > 0)
         .map((section) => (
-          <section key={section.sectionKey} className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-            <div className="flex items-end justify-between gap-4">
-              <div>
-                <h2 className="font-serif text-2xl font-bold text-ink">{section.title}</h2>
-                {section.subtitle && <p className="mt-1 text-sm text-ink-muted">{section.subtitle}</p>}
+          <section key={section.sectionKey} className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+            <div className="flex items-end justify-between gap-3">
+              <div className="min-w-0">
+                <h2 className="font-serif text-xl font-bold text-ink sm:text-2xl">{section.title}</h2>
+                {section.subtitle && <p className="mt-1 text-xs text-ink-muted sm:text-sm">{section.subtitle}</p>}
               </div>
-              <Link href="/products" className="text-sm font-semibold text-brand-700 hover:underline">
+              <Link href="/products" className="shrink-0 text-xs font-semibold text-brand-700 hover:underline sm:text-sm">
                 View all
               </Link>
             </div>
 
-            <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
+            <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-6 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
               {section.products.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
@@ -132,8 +132,8 @@ export default async function HomePage() {
 
       {/* Promotional Banners */}
       {promoBanners.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-          <div className="grid gap-4 md:grid-cols-2">
+        <section className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+          <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
             {promoBanners.map((b) => (
               <Link
                 key={b.id}
@@ -147,18 +147,18 @@ export default async function HomePage() {
                     autoPlay
                     loop
                     playsInline
-                    className="h-56 w-full object-cover opacity-75"
+                    className="h-44 w-full object-cover opacity-75 sm:h-56"
                   />
                 ) : (
                   <img
                     src={b.imageUrl}
                     alt={b.title}
-                    className="h-56 w-full bg-white object-contain opacity-90 transition duration-300 group-hover:scale-105"
+                    className="h-44 w-full bg-white object-contain opacity-90 transition duration-300 group-hover:scale-105 sm:h-56"
                   />
                 )}
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6">
-                  <h3 className="font-serif text-xl font-bold">{b.title}</h3>
-                  {b.subtitle && <p className="mt-1 text-sm text-neutral-200">{b.subtitle}</p>}
+                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/80 via-black/30 to-transparent p-4 sm:p-6">
+                  <h3 className="font-serif text-lg font-bold sm:text-xl">{b.title}</h3>
+                  {b.subtitle && <p className="mt-1 line-clamp-2 text-xs text-neutral-200 sm:text-sm">{b.subtitle}</p>}
                 </div>
               </Link>
             ))}
@@ -168,27 +168,27 @@ export default async function HomePage() {
 
       {/* Video Showcase Section */}
       {videoBanners.length > 0 && (
-        <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-          <div className="flex items-end justify-between gap-4">
-            <div>
+        <section className="mx-auto max-w-7xl px-3 py-8 sm:px-6 sm:py-10 lg:px-8">
+          <div className="flex items-end justify-between gap-3">
+            <div className="min-w-0">
               <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700">
                 <PlayCircle className="h-4 w-4" />
                 In Motion
               </span>
-              <h2 className="mt-1 font-serif text-2xl font-bold text-ink sm:text-3xl">
+              <h2 className="mt-1 font-serif text-xl font-bold text-ink sm:text-3xl">
                 Product &amp; Brand Videos
               </h2>
             </div>
-            <Link href="/products" className="text-sm font-semibold text-brand-700 hover:underline">
+            <Link href="/products" className="shrink-0 text-xs font-semibold text-brand-700 hover:underline sm:text-sm">
               Shop featured
             </Link>
           </div>
 
-          <div className="mt-6 grid gap-6 md:grid-cols-2">
+          <div className="mt-5 grid gap-4 sm:mt-6 sm:gap-6 md:grid-cols-2">
             {videoBanners.map((v) => (
               <div
                 key={v.id}
-                className="overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
+                className="min-w-0 overflow-hidden rounded-2xl border border-surface-border bg-white shadow-card"
               >
                 {isVideoUrl(v.imageUrl) ? (
                   <video
@@ -205,10 +205,10 @@ export default async function HomePage() {
                     className="aspect-video w-full bg-white object-contain"
                   />
                 )}
-                <div className="flex items-center justify-between gap-4 p-4">
-                  <div>
-                    <h3 className="font-serif text-lg font-bold text-ink">{v.title}</h3>
-                    {v.subtitle && <p className="mt-0.5 text-sm text-ink-muted">{v.subtitle}</p>}
+                <div className="flex flex-col items-start justify-between gap-3 p-3.5 sm:flex-row sm:items-center sm:gap-4 sm:p-4">
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-base font-bold text-ink sm:text-lg">{v.title}</h3>
+                    {v.subtitle && <p className="mt-0.5 text-xs text-ink-muted sm:text-sm">{v.subtitle}</p>}
                   </div>
                   {v.ctaUrl && (
                     <Link
@@ -229,10 +229,10 @@ export default async function HomePage() {
       <AboutFounderSection showAboutLink />
 
       {/* Customer Testimonials */}
-      <section className="bg-surface-muted py-12">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <h2 className="font-serif text-2xl font-bold text-ink">Trusted by Discerning Buyers</h2>
-          <div className="mt-6 grid gap-4 md:grid-cols-3">
+      <section className="bg-surface-muted py-8 sm:py-12">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+          <h2 className="font-serif text-xl font-bold text-ink sm:text-2xl">Trusted by Discerning Buyers</h2>
+          <div className="mt-5 grid gap-3 sm:mt-6 sm:gap-4 md:grid-cols-3">
             {[
               {
                 quote: "Seamless UPI checkout and the leather wallet finish exceeded expectations. Delivered in two days.",

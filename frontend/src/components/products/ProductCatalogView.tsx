@@ -221,9 +221,9 @@ export function ProductCatalogView({
   );
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 border-b border-surface-border pb-6 sm:flex-row sm:items-end sm:justify-between">
-        <div>
+    <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-8 lg:px-8">
+      <div className="flex flex-col gap-4 border-b border-surface-border pb-5 sm:flex-row sm:items-end sm:justify-between sm:pb-6">
+        <div className="min-w-0">
           <h1 className="font-serif text-2xl font-bold text-ink sm:text-3xl">
             {q ? `Search results for "${q}"` : heading}
           </h1>
@@ -235,11 +235,11 @@ export function ProductCatalogView({
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="inline-flex h-10 items-center gap-2 rounded-lg border border-surface-border bg-white px-3.5 text-sm font-medium text-ink lg:hidden"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-surface-border bg-white px-3.5 text-sm font-medium text-ink lg:hidden"
           >
             <SlidersHorizontal className="h-4 w-4" />
             Filters
@@ -249,7 +249,7 @@ export function ProductCatalogView({
             value={sort}
             onChange={(e) => updateFilter({ sort: e.target.value })}
             aria-label="Sort products"
-            className="h-10 rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-ink"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-surface-border bg-white px-3 text-sm font-medium text-ink sm:flex-none"
           >
             <option value="newest">Sort: Newest</option>
             <option value="popularity">Sort: Popularity</option>
@@ -260,12 +260,12 @@ export function ProductCatalogView({
         </div>
       </div>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[240px_1fr]">
+      <div className="mt-6 grid gap-6 sm:mt-8 sm:gap-8 lg:grid-cols-[240px_1fr]">
         <aside className="hidden lg:block">{FilterControls}</aside>
 
-        <div>
+        <div className="min-w-0">
           {loading ? (
-            <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
               {Array.from({ length: 8 }).map((_, i) => (
                 <div key={i} className="space-y-3 rounded-2xl border border-surface-border p-3">
                   <Skeleton className="aspect-[4/5] w-full" />
@@ -282,7 +282,7 @@ export function ProductCatalogView({
             />
           ) : (
             <>
-              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2.5 sm:gap-5 md:grid-cols-3 xl:grid-cols-4">
                 {data.items.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}

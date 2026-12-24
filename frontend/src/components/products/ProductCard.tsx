@@ -65,30 +65,30 @@ export function ProductCard({
         </button>
       )}
 
-      <div className="flex flex-1 flex-col p-3.5 sm:p-4">
-        <p className="text-[11px] font-medium uppercase tracking-wider text-ink-subtle">
+      <div className="flex min-w-0 flex-1 flex-col p-2.5 sm:p-4">
+        <p className="truncate text-[10px] font-medium uppercase tracking-wider text-ink-subtle sm:text-[11px]">
           {product.categoryName}
         </p>
         <Link
           href={`/products/${product.slug}`}
-          className="mt-1 line-clamp-2 text-sm font-semibold text-ink hover:text-brand-700 sm:text-base"
+          className="mt-1 line-clamp-2 text-xs font-semibold text-ink hover:text-brand-700 sm:text-base"
         >
           {product.name}
         </Link>
 
-        <div className="mt-1.5 flex items-center gap-1 text-xs text-ink-muted">
+        <div className="mt-1.5 flex items-center gap-1 text-[11px] text-ink-muted sm:text-xs">
           <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
           <span className="font-medium text-ink">{Number(product.averageRating || 0).toFixed(1)}</span>
           <span>({product.reviewCount})</span>
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-2 pt-3">
-          <div className="flex flex-wrap items-baseline gap-1.5">
-            <span className="text-sm font-bold text-ink sm:text-base">
+        <div className="mt-auto flex items-center justify-between gap-1.5 pt-2.5 sm:gap-2 sm:pt-3">
+          <div className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 gap-y-0.5">
+            <span className="text-xs font-bold text-ink sm:text-base">
               {formatCurrency(product.effectivePrice)}
             </span>
             {product.discountedPrice && product.discountedPrice < product.regularPrice && (
-              <span className="text-xs text-ink-subtle line-through">
+              <span className="text-[10px] text-ink-subtle line-through sm:text-xs">
                 {formatCurrency(product.regularPrice)}
               </span>
             )}
@@ -106,7 +106,7 @@ export function ProductCard({
               })
             }
             aria-label={`Add ${product.name} to bag`}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-surface-border bg-surface-muted text-ink transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-surface-border bg-surface-muted text-ink transition hover:bg-ink hover:text-white disabled:cursor-not-allowed disabled:opacity-40 sm:h-9 sm:w-9"
           >
             <ShoppingBag className="h-4 w-4" />
           </button>

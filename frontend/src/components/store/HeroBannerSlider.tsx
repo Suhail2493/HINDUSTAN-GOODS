@@ -42,30 +42,30 @@ export function HeroBannerSlider({ banners }: { banners: BannerDto[] }) {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      <div className="mx-auto grid max-w-7xl items-center gap-8 px-4 py-12 sm:px-6 md:grid-cols-2 md:py-16 lg:px-8 lg:py-20">
-        <div>
+      <div className="mx-auto grid max-w-7xl items-center gap-5 px-3 py-6 sm:gap-8 sm:px-6 sm:py-10 md:grid-cols-2 md:py-16 lg:px-8 lg:py-20">
+        <div className="min-w-0">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-200/70 px-3 py-1 text-xs font-semibold text-brand-950">
             <Sparkles className="h-3.5 w-3.5" />
             {current?.badgeText || "New Season Essentials"}
           </span>
-          <h1 className="mt-4 font-serif text-3xl font-bold leading-tight tracking-tight text-ink sm:text-4xl lg:text-5xl">
+          <h1 className="mt-3 font-serif text-2xl font-bold leading-tight tracking-tight text-ink sm:mt-4 sm:text-4xl lg:text-5xl">
             {current?.title || "Objects crafted to elevate every daily ritual."}
           </h1>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-muted sm:mt-4 sm:text-base">
             {current?.subtitle ||
               "Explore precision audio, full-grain everyday carry, architectural lighting, and desk essentials — backed by instant prepaid checkout."}
           </p>
-          <div className="mt-6 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-col gap-2.5 sm:mt-6 sm:flex-row sm:flex-wrap sm:gap-3">
             <Link
               href={current?.ctaUrl || "/products"}
-              className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white transition hover:bg-neutral-800 sm:w-auto"
             >
               {current?.ctaLabel || "Shop Collection"}
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/products?discounted=true"
-              className="inline-flex min-h-[44px] items-center rounded-xl border border-surface-border bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface-muted"
+              className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-surface-border bg-white px-5 py-3 text-sm font-semibold text-ink transition hover:bg-surface-muted sm:w-auto"
             >
               View Offers
             </Link>
@@ -111,7 +111,7 @@ export function HeroBannerSlider({ banners }: { banners: BannerDto[] }) {
           )}
         </div>
 
-        <div className="relative overflow-hidden rounded-3xl border border-brand-200/60 bg-white p-3 shadow-card">
+        <div className="relative min-w-0 overflow-hidden rounded-2xl border border-brand-200/60 bg-white p-2 shadow-card sm:rounded-3xl sm:p-3">
           {current?.imageUrl ? (
             <div className="relative">
               {currentIsVideo ? (
@@ -145,7 +145,7 @@ export function HeroBannerSlider({ banners }: { banners: BannerDto[] }) {
                     type="button"
                     onClick={goPrev}
                     aria-label="Previous hero banner"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-ink shadow-md backdrop-blur transition hover:bg-white"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-1.5 text-ink shadow-md backdrop-blur transition hover:bg-white sm:left-3 sm:p-2"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -153,7 +153,7 @@ export function HeroBannerSlider({ banners }: { banners: BannerDto[] }) {
                     type="button"
                     onClick={goNext}
                     aria-label="Next hero banner"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-2 text-ink shadow-md backdrop-blur transition hover:bg-white"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full bg-white/90 p-1.5 text-ink shadow-md backdrop-blur transition hover:bg-white sm:right-3 sm:p-2"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>

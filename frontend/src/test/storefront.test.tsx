@@ -304,8 +304,9 @@ describe("MultiMediaUploader Component", () => {
     });
     mockSetPrimaryMedia.mockResolvedValue({ ...existingMedia[1], isPrimary: true });
 
-    // JSDOM URL.createObjectURL stub
+    // JSDOM URL.createObjectURL / revokeObjectURL stubs
     global.URL.createObjectURL = vi.fn(() => "blob:preview");
+    global.URL.revokeObjectURL = vi.fn();
 
     const { container } = render(
       <MultiMediaUploader
@@ -331,6 +332,21 @@ describe("MultiMediaUploader Component", () => {
     await waitFor(() => {
       expect(mockSetPrimaryMedia).toHaveBeenCalledWith(5, 102);
     });
+
+    const originalFetch = global.fetch;
+    global.fetch = vi.fn().mockResolvedValue({
+      ok: true,
+      blob: async () => new Blob(["png"], { type: "image/png" }),
+    } as Response);
+    try {
+      const cropButtons = screen.getAllByRole("button", { name: "Crop & adjust image" });
+      expect(cropButtons.length).toBeGreaterThanOrEqual(1);
+      fireEvent.click(cropButtons[0]);
+      expect(await screen.findByRole("dialog", { name: /Crop and adjust product image/i })).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /Apply Crop & Resize/i })).toBeInTheDocument();
+    } finally {
+      global.fetch = originalFetch;
+    }
   });
 });
 

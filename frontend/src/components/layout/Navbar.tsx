@@ -79,27 +79,27 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-surface-border bg-white/95 backdrop-blur">
       {/* Top reassurance strip */}
-      <div className="bg-ink px-4 py-1.5 text-center text-[11px] font-medium tracking-wide text-white/90 sm:text-xs">
+      <div className="bg-ink px-2.5 py-1.5 text-center text-[10px] font-medium leading-snug tracking-wide text-white/90 sm:px-4 sm:text-xs">
         100% Secure Prepaid Checkout via UPI, Cards &amp; NetBanking &bull; Free Shipping Over ₹1,499
       </div>
 
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-2.5 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
         {/* Left: Hamburger (mobile) + Logo */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-surface-muted lg:hidden"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-surface-muted sm:h-10 sm:w-10 lg:hidden"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/" className="flex items-center gap-2">
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ink font-serif text-base font-bold text-white">
+          <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ink font-serif text-sm font-bold text-white sm:h-8 sm:w-8 sm:text-base">
               H
             </span>
-            <span className="whitespace-nowrap font-serif text-lg font-bold tracking-tight text-ink sm:text-xl">
+            <span className="truncate whitespace-nowrap font-serif text-base font-bold tracking-tight text-ink sm:text-xl">
               Hindustan Goods
             </span>
           </Link>
@@ -182,11 +182,11 @@ export function Navbar() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg text-ink hover:bg-surface-muted md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-surface-muted sm:h-10 sm:w-10 md:hidden"
             aria-label="Toggle search"
           >
             <Search className="h-5 w-5" />
@@ -212,7 +212,7 @@ export function Navbar() {
 
           <Link
             href={user ? "/account" : "/login"}
-            className="inline-flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-ink hover:bg-surface-muted"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-ink hover:bg-surface-muted sm:h-10 sm:px-2.5"
             aria-label={user ? "My account" : "Sign in"}
           >
             <User className="h-5 w-5" />
@@ -221,7 +221,7 @@ export function Navbar() {
 
           <Link
             href="/cart"
-            className="relative inline-flex h-10 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-ink hover:bg-surface-muted"
+            className="relative inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-ink hover:bg-surface-muted sm:h-10 sm:gap-1.5 sm:px-2.5"
             aria-label="Shopping bag"
           >
             <ShoppingBag className="h-5 w-5" />

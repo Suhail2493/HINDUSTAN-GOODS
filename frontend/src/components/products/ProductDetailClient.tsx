@@ -187,7 +187,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 pb-24 pt-6 sm:px-6 lg:px-8 lg:pb-14">
+    <div className="mx-auto max-w-7xl px-3 pb-24 pt-5 sm:px-6 sm:pt-6 lg:px-8 lg:pb-14">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-ink-muted sm:text-sm">
         <Link href="/" className="hover:text-ink">Home</Link>
@@ -200,7 +200,7 @@ export function ProductDetailClient({ product }: { product: ProductDetailDto }) 
       {/* Main Product Grid */}
       <div className="grid gap-8 lg:grid-cols-12">
         {/* Left: Responsive Gallery (Images + Video + Zoom + Lightbox) */}
-        <div className="lg:col-span-7">
+        <div className="min-w-0 lg:col-span-7">
           <div className="relative overflow-hidden rounded-2xl border border-surface-border bg-surface-muted">
             {currentMedia ? (
               currentMedia.mediaType === "VIDEO" ? (
