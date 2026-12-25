@@ -94,6 +94,8 @@ public class AppProperties {
         private String senderName = "Hindustan Goods";
         private boolean enabled = false;
         private String brevoApiKey = "";
+        private String resendApiKey = "";
+        private String resendFrom = "";
 
         public String getFrom() {
             return from;
@@ -125,6 +127,22 @@ public class AppProperties {
 
         public void setBrevoApiKey(String brevoApiKey) {
             this.brevoApiKey = brevoApiKey;
+        }
+
+        public String getResendApiKey() {
+            return resendApiKey;
+        }
+
+        public void setResendApiKey(String resendApiKey) {
+            this.resendApiKey = resendApiKey;
+        }
+
+        public String getResendFrom() {
+            return resendFrom;
+        }
+
+        public void setResendFrom(String resendFrom) {
+            this.resendFrom = resendFrom;
         }
     }
 

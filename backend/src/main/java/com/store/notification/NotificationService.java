@@ -21,17 +21,20 @@ public class NotificationService {
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
 
     private final ObjectProvider<JavaMailSender> mailSenderProvider;
+    private final ResendEmailClient resendEmailClient;
     private final BrevoEmailClient brevoEmailClient;
     private final NotificationLogRepository notificationLogRepository;
     private final StoreSettingRepository storeSettingRepository;
     private final AppProperties appProperties;
 
     public NotificationService(ObjectProvider<JavaMailSender> mailSenderProvider,
+                               ResendEmailClient resendEmailClient,
                                BrevoEmailClient brevoEmailClient,
                                NotificationLogRepository notificationLogRepository,
                                StoreSettingRepository storeSettingRepository,
                                AppProperties appProperties) {
         this.mailSenderProvider = mailSenderProvider;
+        this.resendEmailClient = resendEmailClient;
         this.brevoEmailClient = brevoEmailClient;
         this.notificationLogRepository = notificationLogRepository;
         this.storeSettingRepository = storeSettingRepository;
@@ -55,9 +58,10 @@ public class NotificationService {
         entry.setReferenceId(referenceId);
         entry.setSubject(subject);
 
-        boolean useBrevo = brevoEmailClient.isConfigured();
+        boolean useResend = resendEmailClient.isConfigured();
+        boolean useBrevo = !useResend && brevoEmailClient.isConfigured();
         JavaMailSender mailSender = mailSenderProvider.getIfAvailable();
-        if (!useBrevo && (!appProperties.getMail().isEnabled() || mailSender == null)) {
+        if (!useResend && !useBrevo && (!appProperties.getMail().isEnabled() || mailSender == null)) {
             log.info("[MAIL-SIMULATED] event={} to={} subject={}", eventType, recipientEmail, subject);
             entry.setStatus("SIMULATED");
             notificationLogRepository.save(entry);
@@ -66,7 +70,9 @@ public class NotificationService {
 
         try {
             String wrappedHtml = wrapHtmlTemplate(subject, htmlBody);
-            if (useBrevo) {
+            if (useResend) {
+                resendEmailClient.sendHtml(recipientEmail, subject, wrappedHtml);
+            } else if (useBrevo) {
                 brevoEmailClient.sendHtml(recipientEmail, subject, wrappedHtml);
             } else {
                 MimeMessage mimeMessage = mailSender.createMimeMessage();

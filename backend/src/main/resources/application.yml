@@ -69,6 +69,8 @@ app:
     sender-name: ${MAIL_SENDER_NAME:Hindustan Goods}
     enabled: ${MAIL_ENABLED:false}
     brevo-api-key: ${BREVO_API_KEY:}
+    resend-api-key: ${RESEND_API_KEY:}
+    resend-from: ${RESEND_FROM:}
   razorpay:
     key-id: ${RAZORPAY_KEY_ID:}
     key-secret: ${RAZORPAY_KEY_SECRET:}
