@@ -21,15 +21,18 @@ public class NotificationService {
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
 
     private final ObjectProvider<JavaMailSender> mailSenderProvider;
+    private final BrevoEmailClient brevoEmailClient;
     private final NotificationLogRepository notificationLogRepository;
     private final StoreSettingRepository storeSettingRepository;
     private final AppProperties appProperties;
 
     public NotificationService(ObjectProvider<JavaMailSender> mailSenderProvider,
+                               BrevoEmailClient brevoEmailClient,
                                NotificationLogRepository notificationLogRepository,
                                StoreSettingRepository storeSettingRepository,
                                AppProperties appProperties) {
         this.mailSenderProvider = mailSenderProvider;
+        this.brevoEmailClient = brevoEmailClient;
         this.notificationLogRepository = notificationLogRepository;
         this.storeSettingRepository = storeSettingRepository;
         this.appProperties = appProperties;
@@ -52,8 +55,9 @@ public class NotificationService {
         entry.setReferenceId(referenceId);
         entry.setSubject(subject);
 
+        boolean useBrevo = brevoEmailClient.isConfigured();
         JavaMailSender mailSender = mailSenderProvider.getIfAvailable();
-        if (!appProperties.getMail().isEnabled() || mailSender == null) {
+        if (!useBrevo && (!appProperties.getMail().isEnabled() || mailSender == null)) {
             log.info("[MAIL-SIMULATED] event={} to={} subject={}", eventType, recipientEmail, subject);
             entry.setStatus("SIMULATED");
             notificationLogRepository.save(entry);
@@ -61,13 +65,18 @@ public class NotificationService {
         }
 
         try {
-            MimeMessage mimeMessage = mailSender.createMimeMessage();
-            MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, StandardCharsets.UTF_8.name());
-            helper.setFrom(appProperties.getMail().getFrom());
-            helper.setTo(recipientEmail);
-            helper.setSubject(subject);
-            helper.setText(wrapHtmlTemplate(subject, htmlBody), true);
-            mailSender.send(mimeMessage);
+            String wrappedHtml = wrapHtmlTemplate(subject, htmlBody);
+            if (useBrevo) {
+                brevoEmailClient.sendHtml(recipientEmail, subject, wrappedHtml);
+            } else {
+                MimeMessage mimeMessage = mailSender.createMimeMessage();
+                MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, true, StandardCharsets.UTF_8.name());
+                helper.setFrom(appProperties.getMail().getFrom());
+                helper.setTo(recipientEmail);
+                helper.setSubject(subject);
+                helper.setText(wrappedHtml, true);
+                mailSender.send(mimeMessage);
+            }
             entry.setStatus("SENT");
         } catch (Exception ex) {
             log.error("Failed to send email event={} to={}: {}", eventType, recipientEmail, ex.getMessage());

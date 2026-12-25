@@ -91,7 +91,9 @@ public class AppProperties {
 
     public static class Mail {
         private String from = "noreply@hindustangoods.com";
+        private String senderName = "Hindustan Goods";
         private boolean enabled = false;
+        private String brevoApiKey = "";
 
         public String getFrom() {
             return from;
@@ -101,12 +103,28 @@ public class AppProperties {
             this.from = from;
         }
 
+        public String getSenderName() {
+            return senderName;
+        }
+
+        public void setSenderName(String senderName) {
+            this.senderName = senderName;
+        }
+
         public boolean isEnabled() {
             return enabled;
         }
 
         public void setEnabled(boolean enabled) {
             this.enabled = enabled;
+        }
+
+        public String getBrevoApiKey() {
+            return brevoApiKey;
+        }
+
+        public void setBrevoApiKey(String brevoApiKey) {
+            this.brevoApiKey = brevoApiKey;
         }
     }
 
