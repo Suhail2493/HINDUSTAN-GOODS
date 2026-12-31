@@ -3,6 +3,7 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { adminProductSchema, loginSchema, registerSchema, addressSchema, contactSchema } from "@/schemas";
 import { ProductCard } from "@/components/products/ProductCard";
+import { Navbar } from "@/components/layout/Navbar";
 import { AboutFounderSection } from "@/components/store/AboutFounderSection";
 import { HeroBannerSlider } from "@/components/store/HeroBannerSlider";
 import { ContactForm } from "@/components/store/ContactForm";
@@ -100,6 +101,8 @@ vi.mock("@/services", () => ({
   catalogService: {
     submitContact: (...args: unknown[]) => mockSubmitContact(...args),
     getShippingConfig: (...args: unknown[]) => mockGetShippingConfig(...args),
+    listCategories: vi.fn().mockResolvedValue([]),
+    suggestions: vi.fn().mockResolvedValue({ products: [], brands: [] }),
   },
   accountService: {
     listAddresses: (...args: unknown[]) => mockListAddresses(...args),
@@ -548,5 +551,24 @@ describe("Auth Error Handling & Timeouts", () => {
     fireEvent.click(screen.getByRole("button", { name: /Create Account/i }));
 
     expect(await screen.findByText(/Unable to reach the backend server/i)).toBeInTheDocument();
+  });
+});
+
+describe("Navbar Mobile Drawer", () => {
+  it("renders mobile drawer outside header (not clipped by backdrop-blur), locks scroll, and closes on Escape", async () => {
+    const { container } = render(<Navbar />);
+    expect(document.body.style.overflow).toBe("");
+
+    fireEvent.click(screen.getByRole("button", { name: /Open navigation menu/i }));
+
+    const dialog = await screen.findByRole("dialog", { name: /Browse store navigation/i });
+    const header = container.querySelector("header");
+    expect(header).not.toBeNull();
+    expect(header!.contains(dialog)).toBe(false);
+    expect(document.body.style.overflow).toBe("hidden");
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: /Browse store navigation/i })).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe("");
   });
 });

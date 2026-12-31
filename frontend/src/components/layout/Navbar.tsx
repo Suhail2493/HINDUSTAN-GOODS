@@ -74,10 +74,25 @@ export function Navbar() {
     );
   };
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const isStaff = getAdminAccess(user?.roles);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-surface-border bg-white/95 backdrop-blur">
+    <>
+      <header className="sticky top-0 z-40 border-b border-surface-border bg-white/95 backdrop-blur">
       {/* Top reassurance strip */}
       <div className="bg-ink px-2.5 py-1.5 text-center text-[10px] font-medium leading-snug tracking-wide text-white/90 sm:px-4 sm:text-xs">
         100% Secure Prepaid Checkout via UPI, Cards &amp; NetBanking &bull; Free Shipping Over ₹1,499
@@ -255,9 +270,16 @@ export function Navbar() {
         </div>
       )}
 
-      {/* Mobile Navigation Drawer */}
+      </header>
+
+      {/* Mobile Navigation Drawer (rendered outside <header> so backdrop-blur does not clip position:fixed) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          className="fixed inset-0 z-50 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Browse store navigation"
+        >
           <div className="fixed inset-0 bg-black/50" onClick={() => setMobileMenuOpen(false)} />
           <div className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col bg-white p-5 shadow-2xl">
             <div className="flex items-center justify-between border-b border-surface-border pb-4">
@@ -337,6 +359,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
