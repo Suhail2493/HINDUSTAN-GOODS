@@ -98,38 +98,38 @@ export function Navbar() {
         100% Secure Prepaid Checkout via UPI, Cards &amp; NetBanking &bull; Free Shipping Over ₹1,499
       </div>
 
-      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-1.5 px-2.5 sm:h-16 sm:gap-3 sm:px-6 lg:px-8">
-        {/* Left: Hamburger (mobile) + Logo */}
-        <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+      <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-2.5 sm:h-16 sm:gap-3 sm:px-6 lg:gap-4 lg:px-8">
+        {/* Left: Hamburger (< xl) + Logo (never shrinks or truncates into search) */}
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-surface-muted sm:h-10 sm:w-10 lg:hidden"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink hover:bg-surface-muted min-[380px]:h-9 min-[380px]:w-9 sm:h-10 sm:w-10 xl:hidden"
             aria-label="Open navigation menu"
           >
             <Menu className="h-5 w-5" />
           </button>
 
-          <Link href="/" className="flex min-w-0 items-center gap-1.5 sm:gap-2">
+          <Link href="/" className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-ink font-serif text-sm font-bold text-white sm:h-8 sm:w-8 sm:text-base">
               H
             </span>
-            <span className="truncate whitespace-nowrap font-serif text-base font-bold tracking-tight text-ink sm:text-xl">
+            <span className="whitespace-nowrap font-serif text-[15px] font-bold tracking-tight text-ink sm:text-lg xl:text-xl">
               Hindustan Goods
             </span>
           </Link>
         </div>
 
-        {/* Center Desktop Nav */}
-        <nav className="hidden items-center gap-5 lg:flex" aria-label="Primary navigation">
+        {/* Center Desktop Nav (xl+ only so logo, links, and search never collide) */}
+        <nav className="hidden min-w-0 shrink-0 items-center gap-4 xl:flex" aria-label="Primary navigation">
           <Link href="/products" className="whitespace-nowrap text-sm font-medium text-ink-muted transition hover:text-ink">
             Shop All
           </Link>
-          {categories.slice(0, 4).map((cat) => (
+          {categories.slice(0, 3).map((cat) => (
             <Link
               key={cat.id}
               href={`/category/${cat.slug}`}
-              className="whitespace-nowrap text-sm font-medium text-ink-muted transition hover:text-ink"
+              className="max-w-[140px] truncate whitespace-nowrap text-sm font-medium text-ink-muted transition hover:text-ink"
             >
               {cat.name}
             </Link>
@@ -139,8 +139,8 @@ export function Navbar() {
           </Link>
         </nav>
 
-        {/* Desktop Search Bar */}
-        <div className="relative hidden w-full max-w-xs md:block lg:max-w-sm">
+        {/* Desktop & Tablet Search Bar (fills remaining space safely without crushing logo) */}
+        <div className="relative hidden min-w-0 flex-1 md:block md:max-w-xs lg:max-w-sm xl:max-w-xs">
           <form onSubmit={handleSearchSubmit} className="relative">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
             <input
@@ -154,7 +154,7 @@ export function Navbar() {
           </form>
 
           {suggestions && (suggestions.products.length > 0 || suggestions.brands.length > 0) && (
-            <div className="absolute left-0 right-0 top-12 z-50 overflow-hidden rounded-xl border border-surface-border bg-white shadow-xl">
+            <div className="absolute left-0 right-0 top-12 z-50 min-w-[260px] overflow-hidden rounded-xl border border-surface-border bg-white shadow-xl">
               {suggestions.brands.length > 0 && (
                 <div className="border-b border-surface-border px-3 py-2">
                   <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-subtle">Brands</p>
@@ -197,11 +197,11 @@ export function Navbar() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-2">
+        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1.5 lg:gap-2">
           <button
             type="button"
             onClick={() => setMobileSearchOpen((v) => !v)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-ink hover:bg-surface-muted sm:h-10 sm:w-10 md:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-ink hover:bg-surface-muted min-[380px]:h-9 min-[380px]:w-9 sm:h-10 sm:w-10 md:hidden"
             aria-label="Toggle search"
           >
             <Search className="h-5 w-5" />
@@ -210,10 +210,12 @@ export function Navbar() {
           {isStaff && (
             <Link
               href="/admin"
-              className="hidden items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-2.5 py-1.5 text-xs font-semibold text-brand-900 hover:bg-brand-100 sm:inline-flex"
+              aria-label="Admin Dashboard"
+              title="Admin Dashboard"
+              className="hidden h-9 items-center gap-1.5 rounded-lg border border-brand-200 bg-brand-50 px-2 text-xs font-semibold text-brand-900 hover:bg-brand-100 sm:inline-flex lg:px-2.5"
             >
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Admin
+              <ShieldCheck className="h-4 w-4 shrink-0" />
+              <span className="hidden lg:inline">Admin</span>
             </Link>
           )}
 
@@ -227,19 +229,21 @@ export function Navbar() {
 
           <Link
             href={user ? "/account" : "/login"}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-ink hover:bg-surface-muted sm:h-10 sm:px-2.5"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg px-1.5 text-sm font-medium text-ink hover:bg-surface-muted min-[380px]:h-9 min-[380px]:px-2 sm:h-10 sm:px-2.5"
             aria-label={user ? "My account" : "Sign in"}
           >
-            <User className="h-5 w-5" />
-            <span className="hidden sm:inline">{user ? user.firstName : "Sign in"}</span>
+            <User className="h-5 w-5 shrink-0" />
+            <span className="hidden max-w-[96px] truncate lg:inline">
+              {user ? user.firstName : "Sign in"}
+            </span>
           </Link>
 
           <Link
             href="/cart"
-            className="relative inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-ink hover:bg-surface-muted sm:h-10 sm:gap-1.5 sm:px-2.5"
+            className="relative inline-flex h-8 items-center gap-1 rounded-lg px-1.5 text-sm font-medium text-ink hover:bg-surface-muted min-[380px]:h-9 min-[380px]:px-2 sm:h-10 sm:gap-1.5 sm:px-2.5"
             aria-label="Shopping bag"
           >
-            <ShoppingBag className="h-5 w-5" />
+            <ShoppingBag className="h-5 w-5 shrink-0" />
             {(cart?.totalItems ?? 0) > 0 && (
               <span className="inline-flex h-5 min-w-[20px] items-center justify-center rounded-full bg-brand-600 px-1.5 text-[11px] font-bold text-white">
                 {cart?.totalItems}
@@ -275,7 +279,7 @@ export function Navbar() {
       {/* Mobile Navigation Drawer (rendered outside <header> so backdrop-blur does not clip position:fixed) */}
       {mobileMenuOpen && (
         <div
-          className="fixed inset-0 z-50 flex lg:hidden"
+          className="fixed inset-0 z-50 flex xl:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Browse store navigation"
